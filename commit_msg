@@ -1,0 +1,30 @@
+Release Net-Commander-Tor v1.0.0 (Onion Edition)
+
+MAJOR FEATURES:
+- Full Tor Hidden Service v3 C2 (Zero clearnet exposure)
+- Permanent .onion address support (private_key persistence across devices)
+- Dual SOCKS5 ports (9050 + 9051) for seamless local testing without conflicts
+- Agent forces ALL traffic through Tor (pysocks + requests Session + SocketIO via Tor)
+- 100% functional even with regular internet disconnected (pure Tor routing)
+- Verified anonymity: Public IP always shows real Tor exit nodes (e.g., Germany, NL, etc.)
+- No port forwarding or public IP required – works behind any NAT/firewall
+- Real-time bidirectional command execution (CMD & PowerShell)
+- File upload/download fully routed through Tor
+- Screenshot capture & auto-upload via Tor
+- Detailed system reconnaissance (#info) with Tor-routed public IP leak
+- Live client overview dashboard with online/offline status
+- Persistent client tracking via clients.json
+- Multi-shell support + directory navigation (cd)
+- High stability: reconnection logic, timeouts, and retry strategies optimized for Tor latency
+
+Core components:
+- server/app.py → Flask + SocketIO Hidden Service
+- win_client.py → Fully Tor-routed Python agent
+- cli → Interactive commander with broadcast mode
+
+Security & OpSec:
+- No DNS leaks, no direct connections
+- Server accessible ONLY via .onion (clearnet listener optional & isolated)
+- Private key backup instructions included for permanent onion ownership
+
+This release transforms Net-Commander into one of the most stealthy, persistent, and anonymous open-source C2 frameworks in 2025.
