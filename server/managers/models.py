@@ -28,6 +28,24 @@ class Client(Base):
             "status": self.status,
             "last_seen": str(self.last_seen)
         }
+        
+    def get_global_logs(self, limit=200):
+        """Fetch the most recent logs from ALL clients."""
+        session = self._get_session()
+        try:
+            # Join with Client table to get the device name
+            logs = session.query(ActivityLog).join(Client)\
+                .order_by(ActivityLog.timestamp.desc())\
+                .limit(limit).all()
+            
+            results = []
+            for log in logs:
+                d = log.to_dict()
+                d['client_name'] = log.client.uid  # Add client name to log entry
+                results.append(d)
+            return results
+        finally:
+            session.close()
 
 class ActivityLog(Base):
     __tablename__ = 'activity_logs'

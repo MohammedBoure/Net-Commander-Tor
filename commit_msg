@@ -1,28 +1,18 @@
-feat!: secure C2 API with auth, refactor commander, and enhance stability and modularize arch, impl SQLAlchemy & persistent logging
+feat(server)!: modularize architecture, impl SQLite & date-range filtering
 
-Major architectural overhaul focusing on security and code modularity and to transition from script-based to modular OOP design.
-
-Security:
-- Implement token-based authentication (X-Auth-Token) in `app.py` to protect API endpoints.
-- Add `@require_auth` decorator to restrict access to command execution and file operations.
+Refactor server core into a modular design and introduce persistent logging.
 
 Refactor:
-- Rewrite `commander.py` using OOP (ServerAPI, GroupManager classes) to replace global state management.
-- Rename `server.py` to `app.py` and configure CORS for potential web client integration.
-- Split server logic into `ClientManager`, `CommandManager`, and `FileManager`.
-- Create `models.py` defining `Client` and `ActivityLog` schemas.
-- Centralize settings in `config.py` and auth decorators in `utils.py`.
-
-Agent & Stability:
-- Implement HTTP RetryAdapter in `main.py` for resilient connections over Tor.
-- Improve Tor port detection logic (scans 9050, 9150, 9051).
-- Optimize speedtest logic to temporarily bypass proxy for accurate metrics.
+- Split monolithic script into `managers/` (Client, Command, File).
+- Implement `SQLAlchemy` models (`Client`, `ActivityLog`) replacing JSON.
+- Centralize configuration in `config.py` and auth logic in `utils.py`.
 
 Features:
-- Replace flat-file JSON storage with SQLite using SQLAlchemy.
-- Implement automatic activity logging for all command outputs and connections.
-- Enhance thread safety with scoped DB sessions.
+- Implement `get_global_logs` in ClientManager with platform detection.
+- Ensure thread-safety using scoped DB sessions for SocketIO.
 
 Fixes:
-- Resolve 404 errors by using absolute paths for file uploads/downloads.
-- Fix threading race conditions in the `overview` command.
+- Resolve `AssertionError` by preventing duplicate route registration.
+- Fix `AttributeError` regarding missing log retrieval methods.
+
+BREAKING CHANGE: Server must now be run as a module (`python -m server`).

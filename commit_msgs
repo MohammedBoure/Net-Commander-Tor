@@ -32,3 +32,24 @@ Security & OpSec:
 
 This release transforms Net-Commander into one of the most stealthy, persistent, and anonymous open-source C2 frameworks in 2025.
 
+
+-----
+
+feat(server)!: modularize architecture, impl SQLite & date-range filtering
+
+Refactor server core into a modular design and introduce persistent logging.
+
+Refactor:
+- Split monolithic script into `managers/` (Client, Command, File).
+- Implement `SQLAlchemy` models (`Client`, `ActivityLog`) replacing JSON.
+- Centralize configuration in `config.py` and auth logic in `utils.py`.
+
+Features:
+- Implement `get_global_logs` in ClientManager with platform detection.
+- Ensure thread-safety using scoped DB sessions for SocketIO.
+
+Fixes:
+- Resolve `AssertionError` by preventing duplicate route registration.
+- Fix `AttributeError` regarding missing log retrieval methods.
+
+BREAKING CHANGE: Server must now be run as a module (`python -m server`).
