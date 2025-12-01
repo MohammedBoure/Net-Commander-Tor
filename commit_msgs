@@ -53,3 +53,21 @@ Agent & Stability:
 Fixes:
 - Resolve 404 errors by using absolute paths for file uploads/downloads.
 - Fix threading race conditions in the `overview` command.
+-----
+
+feat!(server): modularize arch, impl SQLAlchemy & persistent logging
+
+Major architectural overhaul to transition from script-based to modular OOP design.
+
+Refactor:
+- Split server logic into `ClientManager`, `CommandManager`, and `FileManager`.
+- Create `models.py` defining `Client` and `ActivityLog` schemas.
+- Centralize settings in `config.py` and auth decorators in `utils.py`.
+
+Features:
+- Replace flat-file JSON storage with SQLite using SQLAlchemy.
+- Implement automatic activity logging for all command outputs and connections.
+- Enhance thread safety with scoped DB sessions.
+
+BREAKING CHANGE: Project structure reorganized. Requires `pip install sqlalchemy`.
+Previous `clients.json` is deprecated. Run server as a module.
